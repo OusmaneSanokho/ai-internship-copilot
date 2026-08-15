@@ -85,7 +85,7 @@ export default function UploadZone({ onFileSelected }: Props) {
     <div>
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm font-medium text-zinc-300">Resume</p>
-        <span className="text-xs text-zinc-500">PDF only · Max 10MB</span>
+        <span className="text-xs text-zinc-500">PDF only · Max 5MB</span>
       </div>
 
       <div

@@ -63,7 +63,7 @@ export default function ResultsPanel({ analysis }: Props) {
       <div className="mt-8 rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-8 text-center">
         <p className="text-2xl mb-3">📄</p>
         <h3 className="text-base font-semibold text-yellow-400 mb-2">
-          This doesn't look like a CV
+          This doesn&apos;t look like a CV
         </h3>
         <p className="text-sm text-zinc-400">
           Please upload a resume or CV document. Other file types like exam papers, assignments, or reports are not supported.
