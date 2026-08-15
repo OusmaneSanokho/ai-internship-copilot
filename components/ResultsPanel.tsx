@@ -4,6 +4,7 @@ import RoadmapTimeline from '@/components/RoadmapTimeline'
 
 interface Props {
   analysis: string
+  onReset?: () => void
 }
 
 function extractSection(text: string, label: string, nextLabel?: string): string {
@@ -17,7 +18,7 @@ function extractSection(text: string, label: string, nextLabel?: string): string
 function extractLines(text: string): string[] {
   return text
     .split('\n')
-    .map((line) => line.replace(/^[-•*\d.]\s*/, '').trim())
+    .map((line) => line.replace(/^[\s\-•*\d.]+/, '').trim())
     .filter((line) => line.length > 10)
 }
 
@@ -57,7 +58,7 @@ function extractWeeks(text: string): { week: string; title: string; tasks: strin
   return weeks
 }
 
-export default function ResultsPanel({ analysis }: Props) {
+export default function ResultsPanel({ analysis, onReset }: Props) {
   if (analysis.trim() === 'NOT_A_CV') {
     return (
       <div className="mt-8 rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-8 text-center">
@@ -149,7 +150,7 @@ export default function ResultsPanel({ analysis }: Props) {
 
       <div className="flex justify-center pt-4">
         <button
-          onClick={() => window.location.reload()}
+          onClick={() => (onReset ? onReset() : window.location.reload())}
           className="rounded-xl border border-white/10 bg-white/5 px-8 py-3 text-sm font-medium text-zinc-300 transition-all hover:bg-white/10 hover:border-white/20"
         >
           Analyze Another CV

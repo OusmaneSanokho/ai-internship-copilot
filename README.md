@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Internship Copilot
 
-## Getting Started
+AI-powered resume analysis tool for students and internship seekers.
 
-First, run the development server:
+[![Live Demo](https://img.shields.io/badge/demo-live-6366F1)](https://ai-internship-copilot-rho.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<!-- Screenshots should be added here -->
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What It Does
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+AI Internship Copilot helps students and early-career job seekers understand how their resume stacks up before they hit "apply." Upload a PDF CV, optionally paste in a specific internship or job description, and Claude reads both to produce a structured, actionable career report — a compatibility score, concrete strengths and gaps, missing skills, and a study plan to close them.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+It's built for students who don't have easy access to a career coach or a recruiter's honest feedback: bootcamp grads, university students preparing for internship season, and anyone who wants a second pair of eyes on their resume before submitting it.
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- Compatibility Score
+- Strengths and Weaknesses analysis
+- Missing Skills detection
+- Recommended Certifications
+- Suggested Portfolio Projects
+- Interview Question preparation
+- Personalized 4-week Learning Roadmap
+- Multilingual CV support
+- PDF validation with magic-byte checking
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | React framework, App Router, API routes |
+| React 19 | UI components |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Anthropic Claude API | CV analysis and report generation |
+| Vercel | Hosting and deployment |
 
-## Deploy on Vercel
+## How It Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Upload your CV** — upload a PDF resume (up to 5MB).
+2. **Add job description** — optionally paste an internship or job description for targeted analysis.
+3. **Get your analysis** — Claude analyzes your CV and returns a full career report in under 30 seconds.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Architecture
+
+The uploaded PDF is converted to base64 and sent directly to Claude as a `document` content block, no separate PDF text-extraction step is needed. Claude returns a single structured text response broken into 7 labeled sections (compatibility score, strengths, weaknesses, missing skills, certifications, projects, interview questions, and a 4-week roadmap). The frontend parses that text with regex to extract each section and renders it into its own component (score ring, result cards, roadmap timeline).
+
+## Local Setup
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   ```
+2. Move into the project folder:
+   ```bash
+   cd ai-internship-copilot
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Create a `.env.local` file in the project root with your Anthropic API key:
+   ```
+   ANTHROPIC_API_KEY=your-key-here
+   ```
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Environment Variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes | API key for the Anthropic Claude API, used to generate the CV analysis |
+
+## Known Limitations
+
+- PDF only (no Word/docx support)
+- No user accounts or analysis history
+- 5MB file size limit
+- Analysis takes roughly 15–30 seconds
+- Requires an active Anthropic API key with available credits
+
+## Future Improvements
+
+- Supabase database for analysis history
+- User authentication
+- Word document support
+- Rate limiting
+- Mobile app

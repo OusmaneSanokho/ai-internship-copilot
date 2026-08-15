@@ -20,16 +20,52 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    if (file.size > 5 * 1024 * 1024) {
+      return NextResponse.json(
+        { error: 'File too large. Maximum 5MB allowed.' },
+        { status: 400 }
+      )
+    }
+
+    if (file.type !== 'application/pdf') {
+      return NextResponse.json(
+        { error: 'Only PDF files are supported.' },
+        { status: 400 }
+      )
+    }
+
+    const headerBytes = new Uint8Array(await file.slice(0, 5).arrayBuffer())
+    const header = String.fromCharCode(...headerBytes)
+    if (!header.startsWith('%PDF-')) {
+      return NextResponse.json(
+        { error: 'Invalid file. Please upload a valid PDF document.' },
+        { status: 400 }
+      )
+    }
+
     const arrayBuffer = await file.arrayBuffer()
     const base64PDF = Buffer.from(arrayBuffer).toString('base64')
 
-    const jobDescriptionSection = jobDescription.trim().length > 0
-      ? `\nJob Description Provided:\n${jobDescription}\n`
+    const sanitizedJobDescription = jobDescription
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/ignore previous instructions/gi, '')
+      .replace(/ignore all previous/gi, '')
+      .replace(/disregard/gi, '')
+      .replace(/forget everything/gi, '')
+      .replace(/you are now/gi, '')
+      .replace(/act as if/gi, '')
+      .replace(/new instructions/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 3000)
+
+    const jobDescriptionSection = sanitizedJobDescription.length > 0
+      ? `\nJob Description Provided:\n${sanitizedJobDescription}\n`
       : '\nNo job description provided. Analyze the CV generally.\n'
 
     const message = await client.messages.create({
       model: 'claude-sonnet-4-6',
-      max_tokens: 4096,
+      max_tokens: 8192,
       messages: [
         {
           role: 'user',
@@ -113,6 +149,13 @@ Important rules:
         },
       ],
     })
+
+    if (message.stop_reason === 'max_tokens') {
+      return NextResponse.json(
+        { error: 'The analysis was too long and got cut off. Please try again.' },
+        { status: 500 }
+      )
+    }
 
     const responseText =
       message.content[0].type === 'text' ? message.content[0].text : ''

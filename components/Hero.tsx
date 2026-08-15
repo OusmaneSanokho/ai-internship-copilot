@@ -1,4 +1,9 @@
-export default function Hero({ onGetStarted }: { onGetStarted: () => void }) {
+interface Props {
+  onGetStarted: () => void
+  onViewDemo?: () => void
+}
+
+export default function Hero({ onGetStarted, onViewDemo }: Props) {
   return (
     <section className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden px-4 text-center">
 
@@ -32,7 +37,7 @@ export default function Hero({ onGetStarted }: { onGetStarted: () => void }) {
             Analyze My Resume
           </button>
           <button
-            onClick={onGetStarted}
+            onClick={onViewDemo}
             className="rounded-xl border border-white/10 bg-white/5 px-12 py-3.5 text-base font-semibold text-zinc-300 transition-all hover:bg-white/10 hover:border-white/20 min-w-[160px]"
           >
             View Demo
