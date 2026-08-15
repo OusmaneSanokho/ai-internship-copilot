@@ -8,7 +8,7 @@ interface Props {
 
 export default function JobDescriptionInput({ onTextChange }: Props) {
   const [text, setText] = useState('')
-  const maxChars = 3000
+  const maxChars = 5000
 
   function handleChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const value = e.target.value

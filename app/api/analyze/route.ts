@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       .replace(/new instructions/gi, '')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 3000)
+      .slice(0, 5000)
 
     const jobDescriptionSection = sanitizedJobDescription.length > 0
       ? `\nJob Description Provided:\n${sanitizedJobDescription}\n`
