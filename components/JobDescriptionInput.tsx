@@ -45,7 +45,7 @@ export default function JobDescriptionInput({ onTextChange }: Props) {
             Optional but recommended
           </span>
         </div>
-        <span className={`text-xs font-medium ${charColor}`}>
+        <span className={`text-xs font-medium transition-colors duration-300 ${charColor}`}>
           {text.length}/{maxChars}
         </span>
       </div>
@@ -55,7 +55,7 @@ export default function JobDescriptionInput({ onTextChange }: Props) {
           value={text}
           onChange={handleChange}
           placeholder="Paste internship description here..."
-          rows={6}
+          rows={8}
           className="textarea-glow w-full resize-none rounded-xl border border-white/10 bg-[var(--surface)] px-4 py-3 text-sm text-zinc-300 placeholder-zinc-600 transition-all duration-200"
         />
 
@@ -79,7 +79,7 @@ export default function JobDescriptionInput({ onTextChange }: Props) {
 
       {isAtLimit && (
         <p className="mt-2 text-xs text-red-400">
-          ⚠️ Maximum length reached. Text has been trimmed to 3000 characters.
+          ⚠️ Maximum length reached. Text has been trimmed to {maxChars} characters.
         </p>
       )}
 
@@ -88,6 +88,12 @@ export default function JobDescriptionInput({ onTextChange }: Props) {
           ✓ Claude will compare your resume against this job description
         </p>
       )}
+
+      <div className="mt-4 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+        <p className="text-xs leading-relaxed text-zinc-500">
+          💡 Include the required skills, responsibilities, and qualifications for best results
+        </p>
+      </div>
     </div>
   )
 }

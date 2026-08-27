@@ -1,5 +1,6 @@
 const steps = [
   {
+    number: '01',
     title: 'Upload your CV',
     description: 'Upload your PDF resume. We accept files up to 5MB.',
     icon: (
@@ -9,6 +10,7 @@ const steps = [
     ),
   },
   {
+    number: '02',
     title: 'Add job description',
     description: 'Optionally paste an internship or job description for targeted analysis.',
     badge: 'Optional',
@@ -19,6 +21,7 @@ const steps = [
     ),
   },
   {
+    number: '03',
     title: 'Get your analysis',
     description: 'Claude analyzes your CV and returns a full career report in under 30 seconds.',
     icon: (
@@ -41,29 +44,42 @@ export default function HowItWorks() {
 
       <div className="flex flex-col gap-6 sm:flex-row sm:gap-4">
         {steps.map((step, i) => (
-          <div key={step.title} className="flex flex-1 flex-col items-center text-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-              {step.icon}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-indigo-400">
-                Step {i + 1}
+          <div key={step.title} className="relative flex flex-1 items-center">
+            <div className="card-hover relative flex min-h-45 flex-1 flex-col items-center overflow-hidden rounded-2xl border border-white/10 bg-white/2 px-5 py-6 text-center">
+              <span
+                className="pointer-events-none absolute -top-3 right-2 text-6xl font-bold text-white/4 select-none"
+                aria-hidden="true"
+              >
+                {step.number}
               </span>
-              {step.badge && (
-                <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-zinc-500">
-                  {step.badge}
+
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+                {step.icon}
+              </div>
+
+              <div className="relative mt-4 flex items-center gap-2">
+                <span className="text-xs font-semibold text-indigo-400">
+                  Step {i + 1}
                 </span>
-              )}
+                {step.badge && (
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-zinc-500">
+                    {step.badge}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="relative mt-2 text-sm font-semibold text-zinc-200">
+                {step.title}
+              </h3>
+
+              <p className="relative mt-2 text-sm leading-relaxed text-zinc-400">
+                {step.description}
+              </p>
             </div>
 
-            <h3 className="text-sm font-semibold text-zinc-200">
-              {step.title}
-            </h3>
-
-            <p className="text-sm leading-relaxed text-zinc-400">
-              {step.description}
-            </p>
+            {i < steps.length - 1 && (
+              <div className="hidden h-px w-4 shrink-0 border-t border-dashed border-indigo-500/30 sm:block" />
+            )}
           </div>
         ))}
       </div>

@@ -28,12 +28,14 @@ export default function LoadingSpinner() {
   }, [])
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6 py-8">
+    <div className="animate-soft-pulse flex flex-col items-center justify-center gap-8 py-10">
 
-      <div className="relative flex items-center justify-center">
-        <div className="h-12 w-12 rounded-full border-2 border-white/10" />
-        <div className="animate-spin-slow absolute h-12 w-12 rounded-full border-2 border-transparent border-t-indigo-500" />
-        <div className="absolute h-3 w-3 rounded-full bg-indigo-500 opacity-80" />
+      <div className="relative flex h-20 w-20 items-center justify-center">
+        <div className="absolute h-20 w-20 rounded-full border-2 border-white/10" />
+        <div className="animate-spin-reverse-slow absolute h-20 w-20 rounded-full border-2 border-transparent border-b-violet-500/60" />
+        <div className="h-14 w-14 rounded-full border-2 border-white/10" />
+        <div className="animate-spin-slow absolute h-14 w-14 rounded-full border-2 border-transparent border-t-indigo-500" />
+        <div className="absolute h-3.5 w-3.5 rounded-full bg-indigo-500 opacity-80" />
       </div>
 
       <div
@@ -48,14 +50,14 @@ export default function LoadingSpinner() {
         </p>
       </div>
 
-      <div className="flex gap-1.5">
+      <div className="flex gap-2">
         {messages.map((_, i) => (
           <div
             key={i}
-            className={`h-1 rounded-full transition-all duration-500 ${
+            className={`h-1.5 rounded-full transition-all duration-500 ${
               i === index
-                ? 'w-4 bg-indigo-500'
-                : 'w-1 bg-white/10'
+                ? 'w-6 bg-indigo-500'
+                : 'w-1.5 bg-white/15'
             }`}
           />
         ))}

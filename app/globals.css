@@ -152,6 +152,19 @@ body {
   animation: spin-slow 2s linear infinite;
 }
 
+.animate-spin-reverse-slow {
+  animation: spin-slow 4s linear infinite reverse;
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 3s ease-in-out infinite;
+}
+
 /* Result card lift on hover */
 .result-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -177,7 +190,7 @@ body {
 .textarea-glow:focus {
   outline: none;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 0 24px rgba(99, 102, 241, 0.12);
 }
 
 /* Score ring */
@@ -189,4 +202,67 @@ body {
   stroke: url(#scoreGradient);
   stroke-linecap: round;
   transition: stroke-dashoffset 1s ease;
+}
+
+/* Glow effects */
+.glow-indigo {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15), 0 0 60px rgba(99, 102, 241, 0.05);
+}
+
+.glow-indigo-strong {
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.3), 0 0 80px rgba(99, 102, 241, 0.1);
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.text-gradient-indigo {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Breathing border for idle upload zone, paused on hover so the hover state can take over */
+@keyframes breathe-border {
+  0%, 100% { border-color: rgba(255, 255, 255, 0.1); }
+  50% { border-color: rgba(255, 255, 255, 0.2); }
+}
+
+.upload-zone-idle {
+  animation: breathe-border 3s ease-in-out infinite;
+}
+
+.upload-zone-idle:hover {
+  animation: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15), 0 0 60px rgba(99, 102, 241, 0.05);
+}
+
+/* Subtle pulsing glow for the hero badge */
+@keyframes badge-glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(99, 102, 241, 0.12); }
+  50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.28); }
+}
+
+.animate-badge-glow {
+  animation: badge-glow-pulse 3s ease-in-out infinite;
 }

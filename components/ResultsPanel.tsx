@@ -1,10 +1,12 @@
 import ScoreRing from '@/components/ScoreRing'
 import ResultCard from '@/components/ResultCard'
 import RoadmapTimeline from '@/components/RoadmapTimeline'
+import type { AnalysisMode } from '@/components/ModeSelector'
 
 interface Props {
   analysis: string
   onReset?: () => void
+  analysisMode?: AnalysisMode
 }
 
 function extractSection(text: string, label: string, nextLabel?: string): string {
@@ -23,11 +25,19 @@ function extractLines(text: string): string[] {
 }
 
 function extractScore(text: string): number {
-  const match = text.match(/COMPATIBILITY SCORE[:\s]*(\d+)/i)
+  const match = text.match(/(?:COMPATIBILITY SCORE|INTERNSHIP READINESS SCORE)[:\s]*(\d+)/i)
   return match ? Math.min(100, Math.max(0, parseInt(match[1]))) : 0
 }
 
-function getScoreLabel(score: number): string {
+function getScoreLabel(score: number, mode: AnalysisMode): string {
+  if (mode === 'general') {
+    if (score >= 85) return 'Internship Ready'
+    if (score >= 70) return 'Strong Foundation'
+    if (score >= 55) return 'Almost Ready'
+    if (score >= 40) return 'Needs Work'
+    return 'Needs Significant Work'
+  }
+
   if (score >= 85) return 'Excellent Match'
   if (score >= 70) return 'Strong Match'
   if (score >= 55) return 'Good Match'
@@ -58,7 +68,7 @@ function extractWeeks(text: string): { week: string; title: string; tasks: strin
   return weeks
 }
 
-export default function ResultsPanel({ analysis, onReset }: Props) {
+export default function ResultsPanel({ analysis, onReset, analysisMode = 'job-match' }: Props) {
   if (analysis.trim() === 'NOT_A_CV') {
     return (
       <div className="mt-8 rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-8 text-center">
@@ -74,7 +84,8 @@ export default function ResultsPanel({ analysis, onReset }: Props) {
   }
 
   const score = extractScore(analysis)
-  const scoreLabel = getScoreLabel(score)
+  const scoreLabel = getScoreLabel(score, analysisMode)
+  const modeLabel = analysisMode === 'general' ? 'General CV Review' : 'Job Match Analysis'
 
   const strengthsRaw = extractSection(analysis, 'STRENGTHS', 'WEAKNESSES')
   const weaknessesRaw = extractSection(analysis, 'WEAKNESSES', 'MISSING SKILLS')
@@ -93,7 +104,7 @@ export default function ResultsPanel({ analysis, onReset }: Props) {
   const weeks = extractWeeks(roadmapRaw)
 
   return (
-    <div className="mt-8 space-y-6">
+    <div className="mt-8 space-y-8">
       <div className="text-center">
         <h2 className="text-2xl font-bold text-white">Your Analysis</h2>
         <p className="mt-1 text-sm text-zinc-500">
@@ -102,8 +113,18 @@ export default function ResultsPanel({ analysis, onReset }: Props) {
       </div>
 
       {score > 0 && (
-        <ScoreRing score={score} label={scoreLabel} />
+        <ScoreRing score={score} label={scoreLabel} mode={analysisMode} />
       )}
+
+      <div>
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-semibold text-white">Analysis Results</h3>
+        </div>
+        <div className="mt-3 h-px w-full bg-white/10" />
+        <p className="mt-3 text-xs text-zinc-500">
+          Analyzed with Claude Sonnet 4.6 · {modeLabel}
+        </p>
+      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ResultCard
@@ -148,11 +169,20 @@ export default function ResultsPanel({ analysis, onReset }: Props) {
         <RoadmapTimeline weeks={weeks} />
       )}
 
+      <p className="text-center text-xs text-zinc-500">
+        {analysisMode === 'general'
+          ? 'This analysis was based on general internship standards.'
+          : 'This analysis was tailored to the provided job description.'}
+      </p>
+
       <div className="flex justify-center pt-4">
         <button
           onClick={() => (onReset ? onReset() : window.location.reload())}
-          className="rounded-xl border border-white/10 bg-white/5 px-8 py-3 text-sm font-medium text-zinc-300 transition-all hover:bg-white/10 hover:border-white/20"
+          className="card-hover flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-10 py-3.5 text-sm font-medium text-zinc-300 transition-all hover:bg-white/10 hover:border-white/20"
         >
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
           Analyze Another CV
         </button>
       </div>
