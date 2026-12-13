@@ -1,157 +1,133 @@
-'use client'
+import Link from 'next/link'
+import AnnotatedCV from '@/components/AnnotatedCV'
+import Scribble from '@/components/Scribble'
+import Marker from '@/components/Marker'
+import StorySection from '@/components/StorySection'
 
-import { useRef, useState } from 'react'
-import UploadZone from '@/components/UploadZone'
-import ResultsPanel from '@/components/ResultsPanel'
-import Hero from '@/components/Hero'
-import HowItWorks from '@/components/HowItWorks'
-import ModeSelector, { type AnalysisMode } from '@/components/ModeSelector'
-import JobDescriptionInput from '@/components/JobDescriptionInput'
-import LoadingSpinner from '@/components/LoadingSpinner'
-import Footer from '@/components/Footer'
+const TOOLS = [
+  {
+    n: '01',
+    href: '/job-match',
+    title: 'Job Match',
+    lead: 'CV + job description',
+    body: 'See how well you fit one specific posting: a fit percentage, every requirement checked against your CV, your strengths, your weaknesses, and whether the gap is too big to apply yet.',
+  },
+  {
+    n: '02',
+    href: '/target-roles',
+    title: 'Target Roles',
+    lead: 'CV + the roles you want',
+    body: 'No posting in hand? Name up to three roles. We research current postings, build the requirement list from real sources, and show you what to fix for each.',
+  },
+  {
+    n: '03',
+    href: '/review',
+    title: 'CV Roadmap',
+    lead: 'Just your CV',
+    body: 'A complete review: strengths, weaknesses, skills to add, certifications, portfolio projects, interview questions and a four-week plan.',
+  },
+]
+
+const SOURCES = [
+  'Live job postings',
+  'O*NET OnLine',
+  'U.S. Bureau of Labor Statistics',
+  'Official documentation',
+  'Certification bodies',
+  'Course providers',
+  'Hiring-trend reports',
+]
 
 export default function Home() {
-  const [file, setFile] = useState<File | null>(null)
-  const [analysis, setAnalysis] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [jobDescription, setJobDescription] = useState('')
-  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('general')
-  const uploadRef = useRef<HTMLDivElement>(null)
-  const howItWorksRef = useRef<HTMLDivElement>(null)
-  const isRequestInFlight = useRef(false)
-
-  const sessionIdRef = useRef<string | null>(null)
-  if (sessionIdRef.current === null) {
-    sessionIdRef.current = crypto.randomUUID()
-  }
-
-  function scrollToUpload() {
-    uploadRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  function scrollToDemo() {
-    howItWorksRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  function resetAll() {
-    setFile(null)
-    setAnalysis(null)
-    setError(null)
-    setJobDescription('')
-    setAnalysisMode('general')
-    scrollToUpload()
-  }
-
-  async function handleAnalyze() {
-    if (!file) return
-    if (analysisMode === 'job-match' && jobDescription.trim().length === 0) {
-      setError('Please add a job description for Job Match Analysis, or switch to General CV Review.')
-      return
-    }
-    if (isRequestInFlight.current) return
-    isRequestInFlight.current = true
-    setLoading(true)
-    setError(null)
-    setAnalysis(null)
-
-    try {
-      const formData = new FormData()
-      formData.append('file', file)
-      formData.append('jobDescription', jobDescription)
-      formData.append('analysisMode', analysisMode)
-      formData.append('sessionId', sessionIdRef.current || '')
-
-      const response = await fetch('/api/analyze', {
-        method: 'POST',
-        body: formData,
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        setError(data.error || 'Something went wrong.')
-        return
-      }
-
-      setAnalysis(data.analysis)
-    } catch (err) {
-      setError('Failed to analyze CV. Please try again.')
-      console.error(err)
-    } finally {
-      setLoading(false)
-      isRequestInFlight.current = false
-    }
-  }
-
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[var(--background)]">
-
-      <div className="glow-blob animate-pulse-glow h-[500px] w-[500px] bg-indigo-600 -top-20 left-1/4 -z-10" />
-      <div className="glow-blob animate-pulse-glow h-[400px] w-[400px] bg-violet-700 top-10 right-1/4 -z-10" />
-      <div className="glow-blob animate-pulse-glow h-[400px] w-[400px] bg-indigo-800 top-[60vh] left-10 -z-10" />
-      <div className="glow-blob animate-pulse-glow h-[300px] w-[300px] bg-violet-800 top-[120vh] right-10 -z-10" />
-      <div className="glow-blob animate-pulse-glow h-[400px] w-[400px] bg-indigo-900 top-[180vh] left-1/3 -z-10" />
-
-      <Hero onGetStarted={scrollToUpload} onViewDemo={scrollToDemo} />
-
-      <div ref={howItWorksRef} className="mt-16 flex flex-col items-center w-full px-4">
-        <div className="w-full max-w-3xl">
-          <HowItWorks />
-        </div>
-      </div>
-
-      <div ref={uploadRef} className="mt-16 flex flex-col items-center w-full px-4 pb-32">
-        <div className="w-full max-w-2xl space-y-8">
-
-          <div className="space-y-6 rounded-3xl border border-white/5 bg-white/2 p-6 sm:p-8">
-            <ModeSelector mode={analysisMode} onModeChange={setAnalysisMode} />
-
-            <div className="glass-card p-8">
-              <UploadZone onFileSelected={(f) => setFile(f)} />
-
-              {analysisMode === 'job-match' && (
-                <JobDescriptionInput onTextChange={(text) => setJobDescription(text)} />
-              )}
-
-              <button
-                onClick={handleAnalyze}
-                disabled={!file || loading}
-                className="gradient-button glow-indigo relative mt-6 w-full overflow-hidden rounded-xl py-4 text-base font-semibold disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
-              >
-                {!loading && <span className="shimmer pointer-events-none absolute inset-0" />}
-                <span className="relative flex items-center justify-center gap-2.5">
-                  {loading ? (
-                    <>
-                      <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                      Analyzing...
-                    </>
-                  ) : (
-                    'Analyze CV'
-                  )}
-                </span>
-              </button>
-
-              {loading && <LoadingSpinner />}
-
-              {error && (
-                <div className="mt-4 rounded-xl border border-red-500/20 border-l-4 border-l-red-500 bg-red-500/5 p-4">
-                  <p className="text-sm text-red-400">{error}</p>
-                </div>
-              )}
-            </div>
+    <main>
+      {/* Hero */}
+      <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr]">
+        <div>
+          <p className="eyebrow rise">For students and early-career applicants</p>
+          <h1 className="display rise mt-5 text-[3.4rem] sm:text-[5.2rem]" style={{ ['--d' as string]: '80ms' }}>
+            Know exactly where your CV{' '}
+            <Scribble delay={0.9}>
+              <em className="text-signal">stands</em>
+            </Scribble>
+            .
+          </h1>
+          <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-ink-2" style={{ ['--d' as string]: '160ms' }}>
+            Upload your CV and get a match score you can actually trust: every requirement checked against{' '}
+            <Marker delay={1.2}>your own words</Marker>, scored with a published rubric, and backed by current, clickable sources.
+          </p>
+          <div className="rise mt-9 flex flex-wrap gap-3" style={{ ['--d' as string]: '240ms' }}>
+            <Link href="/job-match" className="btn btn-ink">
+              Match me to a job <span aria-hidden className="arrow">→</span>
+            </Link>
+            <Link href="/target-roles" className="btn btn-ghost">
+              Explore target roles
+            </Link>
           </div>
-
-          {analysis && (
-            <div className="animate-fade-up">
-              <ResultsPanel analysis={analysis} onReset={resetAll} analysisMode={analysisMode} />
-            </div>
-          )}
-
         </div>
-      </div>
 
-      <Footer />
+        <div className="rise" style={{ ['--d' as string]: '200ms' }}>
+          <AnnotatedCV />
+        </div>
+      </section>
+
+      {/* Source strip */}
+      <section className="overflow-hidden border-y border-ink bg-ink py-4 text-paper">
+        <div className="marquee flex w-max gap-10 whitespace-nowrap">
+          {[...SOURCES, ...SOURCES].map((s, i) => (
+            <span key={i} className="flex items-center gap-10 font-mono text-xs uppercase tracking-[0.14em]">
+              {s} <span className="text-signal">✦</span>
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <StorySection />
+
+      {/* Tools */}
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <h2 className="display max-w-xl text-5xl sm:text-6xl">
+            Three ways <Marker>in</Marker>.
+          </h2>
+          <p className="hidden max-w-xs text-sm text-muted md:block">Pick the one that matches where you are in your search.</p>
+        </div>
+        <ul className="border-t border-ink">
+          {TOOLS.map((t) => (
+            <li key={t.href} className="border-b border-line">
+              <Link href={t.href} className="group grid gap-4 py-8 transition-colors sm:grid-cols-[80px_1fr_1.3fr_40px] sm:items-baseline sm:gap-8">
+                <span className="font-mono text-sm text-signal">{t.n}</span>
+                <span>
+                  <span className="display block text-4xl transition-transform duration-300 group-hover:translate-x-2 sm:text-5xl">{t.title}</span>
+                  <span className="eyebrow mt-2 block">{t.lead}</span>
+                </span>
+                <span className="leading-relaxed text-ink-2">{t.body}</span>
+                <span className="hidden text-2xl transition-transform duration-300 group-hover:translate-x-1 group-hover:text-signal sm:block">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-6xl px-5 pt-28">
+        <div className="relative overflow-hidden rounded-[28px] bg-signal px-8 py-14 text-white sm:px-14">
+          <p className="display max-w-3xl text-5xl leading-[0.95] sm:text-7xl">
+            Stop guessing. Start applying with a <Scribble color="var(--ink)">plan</Scribble>.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/job-match" className="btn bg-ink text-paper hover:bg-white hover:text-ink">
+              Start with a job post →
+            </Link>
+            <Link href="/review" className="btn border border-white/70 text-white hover:bg-white hover:text-signal">
+              Just review my CV
+            </Link>
+          </div>
+          <span aria-hidden className="display pointer-events-none absolute -bottom-16 -right-4 text-[16rem] leading-none text-white/10">
+            %
+          </span>
+        </div>
+      </section>
     </main>
   )
 }
