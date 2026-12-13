@@ -51,7 +51,7 @@ export default function ReviewTool() {
       <div className="mx-auto max-w-2xl space-y-4">
         <UploadZone file={file} onFile={setFile} />
         <button type="button" onClick={run} disabled={!file || loading} className="btn btn-ink w-full">
-          {loading ? 'Analysing…' : 'Build my roadmap'} <span aria-hidden>→</span>
+          {loading ? 'Analysing…' : 'Build my roadmap'} <span aria-hidden className="arrow">→</span>
         </button>
       </div>
       <div ref={resultRef} className="scroll-mt-24 pt-12">

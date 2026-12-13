@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageIntro from '@/components/PageIntro'
+import Scribble from '@/components/Scribble'
 import ReviewTool from './ReviewTool'
 
 export const metadata: Metadata = { title: 'CV Roadmap' }
@@ -12,7 +13,9 @@ export default function ReviewPage() {
         kicker="CV Roadmap"
         title={
           <>
-            Drop your CV. Get a <em className="text-signal">plan</em>.
+            Drop your CV. Get a <Scribble>
+              <em className="text-signal">plan</em>
+            </Scribble>.
           </>
         }
       >

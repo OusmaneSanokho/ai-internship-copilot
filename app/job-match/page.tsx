@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageIntro from '@/components/PageIntro'
+import Scribble from '@/components/Scribble'
 import JobMatchTool from './JobMatchTool'
 
 export const metadata: Metadata = { title: 'Job Match' }
@@ -12,7 +13,9 @@ export default function JobMatchPage() {
         kicker="Job Match"
         title={
           <>
-            Does your CV fit <em className="text-signal">this</em> job?
+            Does your CV fit <Scribble>
+              <em className="text-signal">this</em>
+            </Scribble> job?
           </>
         }
       >

@@ -1,6 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'motion/react'
+import Marker from '@/components/Marker'
 
 // The narrative of the product, told in five beats. Built to be walked
 // through on camera: each beat reveals as you scroll.
@@ -16,6 +17,7 @@ const BEATS = [
             {n}%
           </span>
         ))}
+        <span className="hand -rotate-6 self-start text-2xl text-signal">same CV, 3 runs?!</span>
       </div>
     ),
   },
@@ -82,7 +84,7 @@ export default function StorySection() {
     <section id="method" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-28">
       <p className="eyebrow">The idea</p>
       <h2 className="display mt-4 max-w-3xl text-5xl sm:text-6xl">
-        From a PDF to a plan, in <em className="text-signal">four honest steps</em>.
+        From a PDF to a plan, in <Marker>four honest steps</Marker>.
       </h2>
       <ol className="mt-14 space-y-6">
         {BEATS.map((b, i) => (

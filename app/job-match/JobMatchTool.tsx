@@ -54,7 +54,10 @@ export default function JobMatchTool() {
     <div className="mx-auto max-w-6xl px-5">
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-3">
-          <p className="eyebrow">A · Your CV</p>
+          <p className="eyebrow flex items-center gap-3">
+            A · Your CV
+            {!file && <span className="hand inline-block -rotate-3 text-xl normal-case tracking-normal text-signal">start here ↓</span>}
+          </p>
           <UploadZone file={file} onFile={setFile} />
           <p className="pt-2 text-sm text-muted">
             Tip: paste the whole posting, including “requirements” and “nice to have”. The wording decides which items count as
@@ -83,7 +86,7 @@ export default function JobMatchTool() {
           {!file ? 'Add your CV to continue.' : jd.trim().length < 80 ? 'Paste the job description to continue.' : 'Ready. This takes about a minute.'}
         </p>
         <button type="button" onClick={run} disabled={!ready} className="btn btn-ink w-full sm:w-auto">
-          {loading ? 'Analysing…' : 'Analyse my match'} <span aria-hidden>→</span>
+          {loading ? 'Analysing…' : 'Analyse my match'} <span aria-hidden className="arrow">→</span>
         </button>
       </div>
 

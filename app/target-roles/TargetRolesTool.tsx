@@ -82,7 +82,10 @@ export default function TargetRolesTool() {
     <div className="mx-auto max-w-6xl px-5">
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-3">
-          <p className="eyebrow">A · Your CV</p>
+          <p className="eyebrow flex items-center gap-3">
+            A · Your CV
+            {!file && <span className="hand inline-block -rotate-3 text-xl normal-case tracking-normal text-signal">start here ↓</span>}
+          </p>
           <UploadZone file={file} onFile={setFile} />
         </div>
 
@@ -162,7 +165,7 @@ export default function TargetRolesTool() {
           {!file ? 'Add your CV to continue.' : roles.length === 0 ? 'Add at least one role.' : 'Ready. Each role is researched in parallel.'}
         </p>
         <button type="button" onClick={run} disabled={!ready} className="btn btn-ink w-full sm:w-auto">
-          {loading ? 'Researching…' : `Analyse ${roles.length > 1 ? `${roles.length} roles` : 'role'}`} <span aria-hidden>→</span>
+          {loading ? 'Researching…' : `Analyse ${roles.length > 1 ? `${roles.length} roles` : 'role'}`} <span aria-hidden className="arrow">→</span>
         </button>
       </div>
 

@@ -25,6 +25,9 @@
   --partial-soft: #f4e6c6;
   --missing: #b3361d;
   --missing-soft: #f5d9d1;
+
+  --marker: #ffd84a;
+  --marker-pink: #ffb3a1;
 }
 
 @theme inline {
@@ -45,10 +48,12 @@
   --color-partial-soft: var(--partial-soft);
   --color-missing: var(--missing);
   --color-missing-soft: var(--missing-soft);
+  --color-marker: var(--marker);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), 'Comic Sans MS', cursive;
 }
 
 html {
@@ -244,5 +249,53 @@ body {
   .scan,
   .blink {
     animation: none;
+  }
+}
+
+.hand {
+  font-family: var(--font-caveat), cursive;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Highlighter stroke: slightly uneven edges, multiplied onto the text. */
+.marker-ink {
+  position: absolute;
+  inset: 0.08em -0.04em 0.02em -0.14em;
+  border-radius: 0.2em 0.5em 0.3em 0.6em / 0.6em 0.3em 0.5em 0.2em;
+  mix-blend-mode: multiply;
+  transform-origin: left center;
+  z-index: -1;
+}
+
+/* Arrow inside buttons nudges on hover */
+.btn .arrow {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Multi-line highlighter sweep for quotes (works across wrapped lines). */
+.sweep {
+  background-image: linear-gradient(var(--sweep, var(--marker)), var(--sweep, var(--marker)));
+  background-repeat: no-repeat;
+  background-size: 0% 88%;
+  background-position: 0 70%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.15em;
+  animation: sweep 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--d, 0ms) + 400ms);
+}
+@keyframes sweep {
+  to {
+    background-size: 100% 88%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    background-size: 100% 88%;
   }
 }

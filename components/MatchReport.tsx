@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import ScoreGauge from '@/components/ScoreGauge'
+import Stamp from '@/components/Stamp'
 import { IMPORTANCE_WEIGHT, STATUS_CREDIT, type Report, type Requirement } from '@/lib/report'
 
 const STATUS_STYLE = {
@@ -21,6 +22,14 @@ const SEVERITY_STYLE = {
   moderate: 'bg-partial text-white',
   minor: 'bg-paper-2 text-ink-2',
 } as const
+
+function stampLabel(score: Report['score']) {
+  if (score.tooBigGap) return 'Not yet'
+  if (score.value >= 80) return 'Apply'
+  if (score.value >= 65) return 'Competitive'
+  if (score.value >= 45) return 'Stretch'
+  return 'Not yet'
+}
 
 function host(url: string) {
   try {
@@ -71,7 +80,15 @@ function RequirementRow({ r, i }: { r: Requirement; i: number }) {
       <div className="min-w-0">
         <p className="font-medium leading-snug">{r.requirement}</p>
         {r.cv_evidence ? (
-          <p className="mt-1.5 border-l-2 border-ink/20 pl-3 text-sm italic text-ink-2">“{r.cv_evidence}”</p>
+          <p className="mt-1.5 text-sm italic text-ink-2">
+            <span className="mr-1 font-mono text-[10px] not-italic text-muted">CV</span>
+            <span
+              className="sweep"
+              style={{ ['--sweep' as string]: r.status === 'met' ? 'var(--marker)' : 'var(--marker-pink)', ['--d' as string]: `${i * 40}ms` }}
+            >
+              “{r.cv_evidence}”
+            </span>
+          </p>
         ) : null}
         {r.note && <p className="mt-1.5 text-sm text-muted">{r.note}</p>}
         <div className="mt-2">
@@ -135,7 +152,12 @@ export default function MatchReport({ report }: { report: Report }) {
             ))}
           </div>
         </div>
-        <div className="flex flex-col items-center justify-center gap-5 border-t border-line bg-paper p-8 md:border-l md:border-t-0">
+        <div className="relative flex flex-col items-center justify-center gap-5 border-t border-line bg-paper p-8 md:border-l md:border-t-0">
+          <div className="absolute right-4 top-4">
+            <Stamp delay={1.3} className="text-sm" color={score.tooBigGap || score.value < 45 ? 'var(--missing)' : score.value >= 70 ? 'var(--met)' : 'var(--partial)'}>
+              {stampLabel(score)}
+            </Stamp>
+          </div>
           <ScoreGauge score={score.value} />
           <p className="display text-center text-2xl">{score.verdict}</p>
           <div className="w-full max-w-xs">
