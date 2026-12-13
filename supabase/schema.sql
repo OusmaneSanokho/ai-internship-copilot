@@ -14,3 +14,9 @@ CREATE TABLE IF NOT EXISTS analyses (
 
 CREATE INDEX IF NOT EXISTS analyses_session_id_idx ON analyses(session_id);
 CREATE INDEX IF NOT EXISTS analyses_created_at_idx ON analyses(created_at DESC);
+
+-- Security (recommended, run once): keep stored CV analyses private.
+-- Without RLS, anyone holding the public anon key can read every row.
+-- After enabling it, set SUPABASE_SERVICE_ROLE_KEY on the server (Vercel env),
+-- otherwise inserts from the app will be rejected.
+ALTER TABLE analyses ENABLE ROW LEVEL SECURITY;
